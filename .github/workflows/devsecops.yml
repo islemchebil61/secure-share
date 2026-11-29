@@ -91,3 +91,36 @@ jobs:
         with:
           name: trivy-report
           path: trivy-report.json
+
+      # PERSONAL TOUCH - OWASP ZAP (DAST): attack the running app
+      - name: Start app for ZAP
+        run: |
+          docker run -d --name secure-share-zap -p 3000:3000 $DOCKER_IMAGE_NAME
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000 > /dev/null && echo "App is up" && exit 0
+            sleep 1
+          done
+          docker logs secure-share-zap
+          exit 1
+
+      - name: OWASP ZAP baseline scan
+        run: |
+          mkdir -p zap-out
+          # Rules: FAIL = these problems stop the pipeline
+          printf '10020\tFAIL\t(Anti-clickjacking header missing)\n10021\tFAIL\t(X-Content-Type-Options missing)\n10038\tFAIL\t(Content Security Policy missing)\n10037\tFAIL\t(X-Powered-By leak)\n10036\tFAIL\t(Server version leak)\n90022\tFAIL\t(Application error disclosure)\n' > zap-out/rules.tsv
+          chmod -R 777 zap-out
+          docker run --rm --network host -v "$PWD/zap-out:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+            -t http://localhost:3000 -c rules.tsv \
+            -r zap-report.html -J zap-report.json -I
+
+      - name: Upload ZAP report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-report
+          path: zap-out/zap-report.*
+
+      - name: Stop ZAP test app
+        if: always()
+        run: docker rm -f secure-share-zap || true
