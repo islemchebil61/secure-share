@@ -1,0 +1,9 @@
+# Prometheus: where to collect metrics from
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: secure-share
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["secure-share:9091"]   # internal Docker network only

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Share</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>🔒 Secure Share</h1>
+    <p class="muted">Files are encrypted in your browser before upload. The server never sees your file, its name, or the key.</p>
+
+    <form id="upload-form">
+      <label class="drop" id="drop">
+        <input type="file" id="file" required>
+        <span id="drop-text">Click or drop a file here</span>
+      </label>
+
+      <div class="row">
+        <label>Expires after
+          <select id="expiry">
+            <option value="3600">1 hour</option>
+            <option value="86400" selected>1 day</option>
+            <option value="604800">7 days</option>
+          </select>
+        </label>
+        <label>Max downloads
+          <select id="downloads">
+            <option value="1">1</option>
+            <option value="5" selected>5</option>
+            <option value="20">20</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+      </div>
+
+      <label>Password (optional)
+        <input type="password" id="password" autocomplete="new-password" placeholder="Share it separately from the link">
+      </label>
+
+      <button type="submit" id="submit">Encrypt &amp; upload</button>
+    </form>
+
+    <p id="status" class="status"></p>
+
+    <section id="result" hidden>
+      <label>Share link
+        <div class="copy-row">
+          <input id="link" readonly>
+          <button type="button" id="copy">Copy</button>
+        </div>
+      </label>
+      <p class="muted small">Anyone with this link can download the file. The part after <code>#</code> is the key and is never sent to the server.</p>
+
+      <div class="qr-box">
+        <img id="qr" alt="QR code of the share link">
+        <p class="muted small">📱 Scan with a phone camera to download</p>
+        <a id="qr-save" class="qr-save" download="secure-share-qr.svg">Save QR code</a>
+      </div>
+      <p id="qr-warning" class="warning small" hidden>
+        ⚠️ This link uses <strong>localhost</strong>, which only works on this computer. A phone needs the app online over HTTPS (see the guide).
+      </p>
+      <button type="button" id="delete" class="danger">Delete now</button>
+      <button type="button" id="another" class="secondary">Share another file</button>
+    </section>
+  </main>
+
+  <script src="/vendor/qrcode.js"></script>
+  <script src="/crypto.js"></script>
+  <script src="/upload.js"></script>
+</body>
+</html>

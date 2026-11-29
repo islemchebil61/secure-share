@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* never let other styles show hidden elements */
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #0f172a; color: #e2e8f0; padding: 16px;
+}
+.card {
+  width: 100%; max-width: 480px; background: #1e293b; border-radius: 16px;
+  padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.4);
+}
+h1 { margin: 0 0 8px; font-size: 1.6rem; }
+.muted { color: #94a3b8; }
+.small { font-size: .85rem; }
+label { display: block; margin: 14px 0 0; font-size: .9rem; color: #cbd5e1; }
+input, select {
+  width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font: inherit;
+}
+.row { display: flex; gap: 12px; }
+.row label { flex: 1; }
+.drop {
+  display: grid; place-items: center; min-height: 120px; margin-top: 18px;
+  border: 2px dashed #475569; border-radius: 12px; cursor: pointer; text-align: center; padding: 12px;
+}
+.drop.over { border-color: #38bdf8; background: #0c4a6e33; }
+.drop input { display: none; }
+button {
+  width: 100%; margin-top: 18px; padding: 12px; border: 0; border-radius: 8px;
+  background: #0ea5e9; color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+button:hover { background: #0284c7; }
+button:disabled { opacity: .6; cursor: wait; }
+button.secondary { background: #334155; }
+button.danger { background: #dc2626; }
+.copy-row { display: flex; gap: 8px; }
+.copy-row button { width: auto; margin-top: 6px; padding: 10px 14px; }
+.status { min-height: 1.5em; color: #7dd3fc; }
+.status.error { color: #f87171; }
+.filename { font-size: 1.2rem; font-weight: 600; word-break: break-all; margin: 8px 0 0; }
+a { color: #38bdf8; }
+.qr-box { margin-top: 18px; text-align: center; }
+.qr-box img {
+  width: 220px; height: 220px; background: #fff; /* white background so phones can scan it */
+  border-radius: 12px; padding: 6px; display: block; margin: 0 auto;
+}
+.qr-box p { margin: 8px 0 4px; }
+.qr-save { font-size: .85rem; cursor: pointer; }
+.warning { color: #fbbf24; background: #422006; border-radius: 8px; padding: 8px 10px; }
+code { background: #0f172a; padding: 1px 5px; border-radius: 4px; }

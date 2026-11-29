@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Secure Share – Download</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>🔒 Secure Share</h1>
+    <p id="status" class="status">Loading…</p>
+
+    <section id="info" hidden>
+      <p class="filename" id="filename">Encrypted file</p>
+      <p class="muted small" id="details"></p>
+
+      <label id="pw-wrap" hidden>This file is password-protected
+        <input type="password" id="password" autocomplete="off" placeholder="Password">
+      </label>
+
+      <button type="button" id="unlock" hidden>Unlock</button>
+      <button type="button" id="download" hidden>Download &amp; decrypt</button>
+    </section>
+
+    <p class="muted small"><a href="/">Share your own file</a></p>
+  </main>
+
+  <script src="/crypto.js"></script>
+  <script src="/download.js"></script>
+</body>
+</html>

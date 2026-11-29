@@ -1,0 +1,15 @@
+# Gitleaks: scan for secrets with the default rules
+title = "secure-share gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Files that are never published or not ours"
+paths = [
+  '''node_modules/''',
+  '''package-lock\.json''',
+  '''public/vendor/''',
+  '''^data/''',
+  '''(^|/)\.env$''',
+]
