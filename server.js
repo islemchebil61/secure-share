@@ -38,7 +38,7 @@ app.set('trust proxy', 'loopback');
 // ---------- Metrics (Prometheus) ----------
 // Only counts and timings: never file names, IPs, IDs or keys.
 const register = new client.Registry();
-client.collectDefaultMetrics({ register, prefix: 'secureshare_' });
+client.collectDefaultMetrics({ register }); // standard names, for Grafana dashboard 11159
 
 const m = {
   uploads: new client.Counter({ name: 'secureshare_uploads_total', help: 'Files uploaded', registers: [register] }),
