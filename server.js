@@ -10,7 +10,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const fsp = require('fs/promises');
 const path = require('path');
-const GITHUB_TOKEN = "ghp_1234567890abcdef1234567890abcdef1234"; // FAKE secret for the Gitleaks test
+
 
 const client = require('prom-client');
 
