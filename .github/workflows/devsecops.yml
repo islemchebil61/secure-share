@@ -18,7 +18,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0          # full history, needed by Gitleaks
+          fetch-depth: 0          # full history, needed by Gitleaks and SonarCloud
 
       # PART I - Gitleaks scan (before build)
       - name: Run Gitleaks scan
@@ -32,3 +32,14 @@ jobs:
         with:
           name: gitleaks-report
           path: results.sarif
+
+      # TP3 - SonarCloud code analysis (SAST)
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          projectBaseDir: .
+          args: >
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
